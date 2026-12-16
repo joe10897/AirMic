@@ -1,62 +1,91 @@
-# 隨身麥克風 (Portable Mic)
+<div align="center">
+  <img src="mobile-web/icons/icon-192.png" alt="AirMic App Icon" width="96" height="96" />
+  <h1>AirMic 隨身麥克風</h1>
+  <p><strong>將你的 Android 手機透過區域網路 Wi-Fi，瞬間變成低延遲 Windows 無線麥克風</strong></p>
+  <p>免安裝手機 App ・ <code>Win + H</code> 自動聯動開麥 ・ 48kHz PCM 串流 ・ 內建實體音響保護</p>
 
-將你的 **Android 手機**透過區域網路（Wi-Fi）瞬間變成 **Windows 電腦的高品質無線麥克風**。  
-無須在手機上安裝任何 App、無須雲端伺服器、低延遲 48kHz PCM 串流，特別針對 **Windows 語音輸入（`Win + H`）** 與日常語音通話最佳化，並內建**「音響保護」**機制，確保電腦的實體音響與耳機絕不被靜音或劫持。
+  <p>
+    <img src="https://img.shields.io/badge/OS-Windows%2010%2F11-0078D6?style=flat-square&logo=windows" alt="Windows 10/11" />
+    <img src="https://img.shields.io/badge/Mobile-Android%20Chrome-34A853?style=flat-square&logo=googlechrome&logoColor=white" alt="Android Chrome" />
+    <img src="https://img.shields.io/badge/.NET%20Framework-4.x%20%E9%9B%B6%E7%9B%B8%E4%BE%9D-512BD4?style=flat-square" alt=".NET Framework 4.x 零相依" />
+    <img src="https://img.shields.io/badge/Audio-48kHz%2016--bit%20PCM-0EA5E9?style=flat-square" alt="48kHz PCM" />
+    <img src="https://img.shields.io/badge/UI-%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87%20%2F%20English-1F2937?style=flat-square" alt="繁體中文 / English" />
+  </p>
+</div>
+
+<p align="center">
+  <img src="docs/ui-preview.png" alt="AirMic 桌面介面" width="380" />
+</p>
 
 ---
 
-## 核心特色
+## 核心亮點
 
-- **免安裝手機 App，可放上 Android 桌面**：直接以 Android Chrome 掃描電腦畫面上的 QR Code 即可收音，並可透過「加到主畫面 → 建立捷徑」把正式麥克風圖示放到手機桌面。
-- **`Win + H` 自動聯動手機收音（免碰手機）**：透過 Windows WASAPI 事件驅動即時監聽 `CABLE Output` 錄音狀態，在電腦按 `Win + H` 自動喚醒手機開麥、結束自動切回待機，搭配手機「桌上暗屏待機」省電防烙印。
-- **支援「長按說話（Push-to-Talk）」與「連續收音」**：除自動聯動外，亦保留手機端對講機式長按說話（150ms 尾音保護不吃字、切換 4ms 淡入防爆音）與連續收音模式切換。
-- **低延遲語音串流**：採用 `AudioWorklet` 擷取並重取樣為標準 48kHz / 16-bit PCM 音訊，搭配 `TCP_NODELAY`、Windows 端抗抖動緩衝區（Jitter Buffer）與直寫虛擬音源線（`waveOut`），穩定流暢不爆音。
-- **語音輸入最佳化**：手機網頁端預設開啟**語音降噪**、**自動增益**、**回音消除**，並自動請求螢幕常亮（Wake Lock），避免語音輸入途中螢幕休眠斷線。
-- **強制繁體中文介面**：即使在英文版 Windows 系統上，首次啟動仍預設以清晰的**繁體中文**（微軟正黑體）顯示，並支援即時切換「繁體中文 / English」。
-- **內建「音響保護」機制**：絕不更動 Windows 預設播放裝置，並即時監控系統預設輸出是否遭虛擬音源驅動佔用，提供**一鍵恢復實體音響**。
-- **極簡輕量與系統匣常駐**：零外部第三方套件相依，直接使用 Windows 內建 .NET Framework 4.x 編譯為單一執行檔，支援縮至系統匣背景執行。
+- **免安裝手機 App，可放上 Android 桌面**：直接以 Android Chrome 掃描電腦畫面上的 QR Code 即可開始收音，並可透過「加到主畫面 → 建立捷徑」把正式麥克風圖示放到手機桌面。
+- **`Win + H` 自動聯動手機收音（免碰手機）**：透過 Windows WASAPI 事件驅動即時監聽 `CABLE Output` 錄音工作階段，電腦按下 `Win + H` 自動喚醒手機開麥（端對端啟播約 70–90 ms 不吃字）、說完自動切回靜音待機，搭配手機 **OLED 純黑「桌上暗屏待機」**省電又防烙印。
+- **長按說話（Push-to-Talk）＋ 連續收音**：支援像對講機一樣按住說話（內建預熱與 150 ms 尾音保護、切換 4 ms 平滑淡入/淡出消除爆音），也可一鍵切換「連續收音」應對通話與會議。
+- **高音質低延遲語音串流**：以 `AudioWorklet` 擷取並線性重取樣至標準 48 kHz / 16-bit 單聲道 PCM，預設開啟**語音降噪**、**自動增益**與**回音消除**，透過區域網路加密 WebSocket（`TCP_NODELAY`）直寫 Windows 抗抖動緩衝區（Jitter Buffer）與虛擬音源線。
+- **內建「音響保護」機制，絕不劫持實體喇叭**：直寫指定 `waveOut` 虛擬裝置，永不更動 Windows 預設播放裝置；並透過 Core Audio COM 即時監控，若驅動或系統意外切走預設喇叭，提供**一鍵恢復實體音響**。
+- **強制繁體中文預設 & 零外部相依建置**：即使在英文版 Windows 上仍預設清晰繁體中文介面（支援即時切換 `繁中 / EN`），直接以 Windows 內建 `csc.exe` 編譯為單一 `AirMic.exe`，無須安裝 .NET SDK 或 Visual Studio。
 
 ---
 
-## 事前準備
+## 系統架構圖
 
-1. **Windows 電腦**：Windows 10 / 11，並已安裝 **VB-Audio Virtual Cable**（或其他虛擬音源線驅動，系統中會出現 `CABLE Input` 播放裝置與 `CABLE Output` 錄製裝置）。
+```mermaid
+flowchart LR
+    Phone["Android Chrome\nAudioWorklet (48kHz PCM)\nOLED 暗屏待機 / 長按說話"]
+    Server["AirMic 本地伺服器\nTcpListener + SslStream\nHTTPS & RFC 6455 /ws"]
+    Bridge["JitterBuffer + WaveOutBridge\n40ms 預緩衝 & 4ms 防爆音淡入淡出"]
+    VIn["VB-Audio Virtual Cable\nCABLE Input (播放端點)"]
+    VOut["VB-Audio Virtual Cable\nCABLE Output (錄音端點)"]
+    Apps["Windows 語音輸入 (Win + H)\nEdge / Antigravity / 通訊軟體"]
+    Monitor["MicCaptureMonitor\nWASAPI 事件驅動 (1-5ms)"]
+    Guard["AudioOutputGuard\n唯讀監控與一鍵恢復"]
+    Speaker["實體音響 / 耳機\n保持為系統預設播放"]
+
+    Phone -- "LAN WSS 二進位 PCM" --> Server
+    Server -- "48kHz Int16 PCM" --> Bridge
+    Bridge -- "winmm waveOut 直寫" --> VIn
+    VIn -- "虛擬音訊通道" --> VOut
+    VOut -- "系統麥克風輸入" --> Apps
+    VOut -. "偵測 Active/Inactive" .-> Monitor
+    Monitor -. "remote_ptt 開關麥" .-> Server
+    Server -. "WSS JSON 聯動通知" .-> Phone
+    Guard -. "保護預設輸出不被劫持" .-> Speaker
+```
+
+---
+
+## 事前準備與環境需求
+
+1. **Windows 電腦**：Windows 10 / 11（64 位元），已安裝 **[VB-Audio Virtual Cable](https://vb-audio.com/Cable/)**（系統中會出現 `CABLE Input` 播放裝置與 `CABLE Output` 錄製裝置）。
 2. **Android 手機**：內建 Google Chrome 瀏覽器。
-3. **相同區域網路**：電腦與手機需連線至同一個 Wi-Fi 路由器（區域網路互通）。
+3. **相同區域網路**：電腦與手機連線至同一個 Wi-Fi 區域網路（未開啟 AP 隔離）。
 
 ---
 
-## 快速啟動步驟
+## 快速開始
 
-### 1. 建置與啟動桌面程式
-若尚未建置執行檔，請在專案根目錄開啟 PowerShell 執行：
+### 1. 編譯建置（無須安裝 .NET SDK）
+在專案根目錄開啟 PowerShell 執行：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\build.ps1
 ```
 
-建置完成後，啟動 `dist\PortableMic.exe`：
-- 程式會自動偵測區域網路 IP 並於背景建立本機自簽 HTTPS 憑證（無須系統管理員權限）。
-- 視窗中央會顯示專屬連線 **QR Code** 與網址（例如 `https://192.168.1.100:8443`）。
-- 程式會自動選取虛擬麥克風目標裝置（預設為 `CABLE Input (VB-Audio Virtual Cable)`）。
-- 若 Windows 防火牆跳出安全性警示，請勾選「私人網路」並點選**允許存取**。
+建置腳本會使用 Windows 內建 .NET Framework 4.x 編譯器（`C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe`），自動嵌入多解析度正式圖示並輸出至 `dist\AirMic.exe`（同步複製 `dist\mobile-web\` 與 `dist\scripts\generate-cert.ps1`）。
 
-### 2. 手機掃碼連線
-1. 使用 Android 手機的相機或掃碼工具掃描電腦畫面上的 QR Code，並以 **Chrome** 開啟。
-2. 首次連線會出現自簽憑證提示，請依照下方「首次掃碼自簽憑證指引」點選**進階 → 繼續前往**。
-3. 瀏覽器詢問麥克風權限時，點選**允許**。
-4. 預設為**「長按說話」模式**：首次互動時系統會先預熱麥克風與音訊引擎，之後**按住**中央大型圓形按鈕即可即時收音、**放開**自動靜音待機（畫面與電腦端狀態列會同步顯示「收音中」／「待機中」）。若需長時間免持通話，可於畫面上方切換為**「連續收音」**模式。
+### 2. 啟動桌面程式
+雙擊執行 **`dist\AirMic.exe`**：
+- 自動偵測區域網路 IP 並於背景建立免管理員權限的本機自簽 HTTPS 憑證（存放於 `dist\certs\airmic.pfx`）。
+- 視窗中央顯示專屬連線 **QR Code** 與區域網路網址（例如 `https://192.168.1.29:8443`）。
+- 自動選取 `VB-Audio Virtual Cable` 作為虛擬麥克風輸出目標（絕不自動選取實體喇叭，亦不更動系統預設播放）。
+- 若 Windows 防火牆跳出警示，請勾選「私人網路」並點選 **允許存取**。
 
-### 3. 在 Windows 選取虛擬麥克風
-開啟 Windows **設定 → 系統 → 音效 → 輸入**（或開啟目標通訊/錄音軟體的麥克風設定），將輸入裝置選擇為：
-- **`CABLE Output (VB-Audio Virtual Cable)`**
-
----
-
-## Android Chrome 首次掃碼自簽憑證指引（「進階 → 繼續前往」）
-
-由於現代瀏覽器（Chrome）規定：**只有在 HTTPS 安全連線下，網頁才能存取手機麥克風**。  
-本工具完全在你的區域網路內運行，不經過任何外部網站，因此由電腦本機自動產生一張專屬區域網路 IP 的**自簽 SSL 憑證**。Chrome 在首次造訪本機自簽憑證時，會顯示安全提醒畫面，此為正常現象，請依下列步驟放行：
+### 3. 手機掃碼與自簽憑證「進階 → 繼續前往」指引
+使用 Android 相機或掃碼工具掃描 QR Code 並以 **Chrome** 開啟。  
+由於瀏覽器規定**僅在 HTTPS 安全連線下才允許存取麥克風**，而 AirMic 完全在你的區域網路內運行，首次連線會看到本機自簽憑證提示，請依下圖放行：
 
 ```text
 ┌─────────────────────────────────────────┐
@@ -75,142 +104,162 @@ powershell -ExecutionPolicy Bypass -File scripts\build.ps1
 ```
 
 > **英文介面 Chrome 對照**：點選 **`Advanced`** → 再點選底部的 **`Proceed to 192.168.x.x (unsafe)`**。  
-> **安全說明**：所有音訊資料僅在你的手機與電腦之間的區域網路加密傳輸，不會上傳至任何外部伺服器。放行一次後，同一個 IP 在瀏覽器工作階段內即會自動記憶。
+> **安全說明**：所有語音僅於你的手機與電腦間的區域網路加密傳輸，絕不經過任何外部雲端伺服器。
+
+### 4. 在 Windows 設定虛擬麥克風
+開啟 Windows **設定 → 系統 → 音效 → 輸入**，將預設輸入裝置選為：
+- **`CABLE Output (VB-Audio Virtual Cable)`**
 
 ---
 
 ## `Win + H` 自動聯動手機收音（免碰手機）
 
-覺得按了 `Win + H` 還要伸手去按手機很麻煩？Portable Mic 內建 **WASAPI 自動聯動**，讓你把手機平放在桌上就能完全免手控語音輸入：
+AirMic 內建事件驅動的 **WASAPI 自動聯動**，讓你把手機平放在桌上就能完全免手控進行語音輸入：
 
 ### 操作步驟
-1. 掃碼連上電腦後，在手機畫面**點一下「啟動待機」**（或輕按一次中央麥克風按鈕），完成瀏覽器麥克風授權與音訊引擎預熱（電腦端會自動同步手機「已就緒」狀態；若尚未預熱就按 `Win + H`，電腦與手機會雙向提醒你先點一下手機）。
-2. 點選手機上的 **「桌上暗屏待機」**：畫面轉為 OLED 純黑（`#000000`）大幅省電且文字每 60 秒微幅位移防烙印，待機期間零音訊流量；點一下螢幕隨時退出暗屏。
-3. 在電腦任意輸入框按下 **`Win + H`**：
-   - Windows 語音輸入啟動 `CABLE Output` 錄音的瞬間（延遲僅 ~1–5 ms），電腦立刻透過區域網路通知手機無聲開麥（端對端啟播約 70–90 ms，不吃第一個字），電腦端狀態膠囊亮起翠綠色 **`Win+H 聯動收音中`**。
-   - 說完按下 `Esc`、點關閉或靜默自動逾時停止時，手機會立刻自動切回靜音待機！
+1. 掃碼連線後，在手機畫面**點一下「啟動待機」**（或輕按一次中央麥克風按鈕），完成瀏覽器麥克風授權與 `AudioWorklet` 預熱（電腦端會自動同步手機已就緒狀態；若未預熱就按 `Win + H`，雙方畫面都會即時提醒先點一下手機）。
+2. 點選手機上的 **「桌上暗屏待機」**：畫面切換為 **OLED 純黑（`#000000`）** 大幅省電，微暗狀態字每 60 秒微幅位移防烙印，待機期間零二進位音訊流量；點一下螢幕任意處即可退出暗屏。
+3. 在電腦任意文字框按下 **`Win + H`**：
+   - Windows 語音輸入啟動 `CABLE Output` 錄音的瞬間（WASAPI 偵測僅 ~1–5 ms），電腦立即透過 WebSocket 通知手機開麥（端對端啟播約 70–90 ms，絕不吃第一個字），電腦狀態膠囊亮起翠綠色 **`Win+H 聯動收音中`**。
+   - 說完按 `Esc`、點關閉或靜默逾時自動停止時，手機會立刻自動切回靜音待機！
 
 ### 聯動範圍與防誤觸機制
-桌面「麥克風控制」卡片下方提供精簡聯動控制列（預設開啟）：
-- **僅 `Win + H`（預設）**：白名單只聯動 Windows 語音輸入宿主（`TextInputHost`、`VoiceAccess` 等），**100% 免疫**瀏覽器分頁、通訊軟體或 Windows 音效設定頁造成的誤觸發。
-- **全部程式**：只要有一般應用程式（如 Edge、Discord、Zoom、Teams）啟用 `CABLE Output` 錄音即自動喚醒手機收音，並內建黑名單自動排除 Windows 音效設定頁（`SystemSettings`、`rundll32`、`mmc`）、系統音效與本程式本身。
-- **隱私優先保護**：
-  - 電腦端的「靜音」按鈕永遠為最高總開關（電腦靜音時即使觸發聯動也不會輸出聲音）。
-  - 手機端隨時可點擊 **「釋放麥克風」** 徹底關閉麥克風預熱待機，釋放後電腦端絕無法遠端開啟麥克風。
+桌面「麥克風控制」卡片下方提供精簡聯動開關（預設開啟）：
+- **僅 `Win + H`（預設）**：白名單僅聯動 Windows 語音輸入宿主（`TextInputHost`、`VoiceAccess` 等），**100% 免疫**瀏覽器分頁、通訊軟體或 Windows 音效設定頁誤觸發。
+- **全部程式**：只要一般程式（如 Edge、Discord、Zoom、Teams）啟用 `CABLE Output` 錄音即自動喚醒手機，並自動排除系統音效與 Windows 音效設定頁（`SystemSettings`、`rundll32`、`mmc`、`audiodg` 與 `AirMic` 本身）。
+- **隱私優先原則**：
+  - 電腦端「靜音」按鈕永遠為最高總開關（靜音時即使觸發聯動亦不輸出音訊）。
+  - 手機端隨時可點 **「釋放麥克風」** 硬關閉預熱待機，釋放後電腦端絕無法遠端開啟麥克風。
+
+### Antigravity 繁體中文語音輸入技巧
+Antigravity 介面內建的麥克風按鈕使用其內建語音辨識，目前容易輸出簡體中文。只要在 **Antigravity 的輸入框裡直接按 `Win + H`**（搭配繁體中文注音鍵盤與 AirMic 自動聯動），即可改走 Windows 繁體中文語音輸入，免碰手機直接輸入流暢繁體中文！
 
 ---
 
-## 長按說話（Push-to-Talk）操作與模式切換
+## 長按說話（Push-to-Talk）與連續收音
 
-為了讓日常語音打字更順手、避免環境雜音被誤收，手機端預設採用**「長按說話（Push-to-Talk）」**模式，同時提供兩種收音模式自由切換（偏好會自動記憶於瀏覽器本機儲存）：
-
-- **長按說話（預設）**：
-  - **預熱零延遲**：首次點擊或按下時即會預先啟動麥克風與 `AudioWorklet` 音訊管線並保持靜音待機，之後每次按住說話皆可瞬間開麥，不會因重新初始化而漏掉開頭字。
-  - **150ms 尾音保護與防爆音**：手指放開按鈕時，手機端會額外保留約 150ms 的尾音緩衝再關閉推流，避免切斷最後一個字；Windows 端在切換開麥／靜音時亦會自動清除殘留舊音框並套用極短淡入／淡出斜坡，消除切換爆音（click/pop）。
-  - **防誤觸設計**：長按按鈕不會觸發瀏覽器文字選取或右鍵選單，並提供輕微震動與脈動光圈回饋，讓你知道目前正在收音。
-- **連續收音**：
-  - 適合語音通話、會議或長時間口述。點擊模式切換至「連續收音」後，點擊一次按鈕即可持續收音，再點一次即可切換靜音或停止收音。
+除 `Win + H` 自動聯動外，手機端亦提供兩種手動模式（偏好自動記住於 `localStorage`）：
+- **長按說話（預設）**：按住大圓按鈕立即開麥、放開保留 **150 ms 尾音緩衝**再靜音（不切斷最後一字），並已阻擋長按選字與右鍵選單，附震動與光圈脈動回饋；Windows 端切換開麥時自動清空舊緩衝並加上 **4 ms 平滑淡入**消除爆音。
+- **連續收音**：點擊一次持續收音，再點一次靜音或停止，適合語音通話與線上會議。
 
 ---
 
-## 如何將手機端安裝到 Android 桌面（正式圖示捷徑）
+## 安裝到 Android 手機桌面（建立捷徑）
 
-每次都要掃 QR Code 太麻煩？你可以把「隨身麥克風」放到 Android 主畫面，點一下就開啟：
+免除每次掃碼的麻煩，2 步驟將 AirMic 正式圖示放到 Android 主畫面：
 
-1. 先用 Android Chrome 掃描電腦上的 QR Code 開啟頁面（並完成首次自簽憑證「進階 → 繼續前往」）。
-2. 點擊手機網頁上的 **「安裝到手機桌面」** 查看 2 步驟指引，或直接操作：
-   - **步驟 1**：點擊 Chrome 右上角選單按鈕 **`⋮`**。
-   - **步驟 2**：選擇 **「加到主畫面（Add to Home screen）」** → 點選 **「建立捷徑（Create shortcut）」**（**請勿點「安裝應用程式」**）→ 確認名稱為「隨身麥克風」並按下新增。
+1. 以 Android Chrome 掃碼開啟 AirMic 並放行自簽憑證。
+2. 點擊 Chrome 右上角選單 **`⋮`** → 選擇 **「加到主畫面（Add to Home screen）」** → 點選 **「建立捷徑（Create shortcut）」**（**請勿點「安裝應用程式」**）→ 按下新增即可。
 
-> **為什麼不能點「安裝應用程式」，而要點「建立捷徑」？**  
-> 本工具完全在你的區域網路內運行，採用本機產生的**自簽 HTTPS 憑證**（不經外部雲端、不需在手機系統安裝額外 CA 憑證）。Android Chrome 對未受公開 CA 簽發的站點會硬性封鎖「安裝應用程式」（點了會顯示「沒辦法安裝此應用程式」）。改選 **「建立捷徑」** 即可 100% 成功建立帶有正式麥克風圖示的桌面捷徑，日後免重複掃碼即可直接開啟連線！
+> **為什麼要點「建立捷徑」而非「安裝應用程式」？**  
+> AirMic 完全運行於本機區域網路並使用本機自簽 HTTPS 憑證（免在手機系統安裝額外 CA 憑證）。Android Chrome 對未受公開 CA 簽發的網址會封鎖「安裝應用程式」並顯示「沒辦法安裝此應用程式」；改選 **「建立捷徑」** 即可 100% 成功並完整套用正式麥克風圖示。
 
 ---
 
-## 搭配 Windows 語音輸入（`Win + H`）使用方式
+## 為何不會影響實體音響？（音響保護機制）
 
-本工具非常適合用來取代桌面麥克風，進行高準確度的 Windows 語音打字：
+許多人安裝 VB-Audio Virtual Cable 後會遇到「電腦喇叭突然沒聲音」，原因是 Windows 有時會自動將系統**預設播放裝置**切換成虛擬的 `CABLE Input`。AirMic 從兩層面徹底杜絕這個問題：
 
-1. **設定系統預設麥克風**：
-   - 開啟 Windows `設定` → `系統` → `音效` → `輸入`。
-   - 將預設輸入裝置設為 **`CABLE Output (VB-Audio Virtual Cable)`**。
-2. **啟動手機收音**：
-   - 確認 `PortableMic.exe` 已連線且未靜音，手機頁面上**「語音降噪」**與**「自動增益」**保持開啟（預設已開啟，可有效過濾冷氣、風扇與鍵盤雜音）。
-3. **開始語音輸入**：
-   - 在任何文字輸入框（瀏覽器、記事本、LINE、VS Code 等）按下快捷鍵 **`Win + H`**。
-   - 螢幕上方會出現 Windows 語音輸入列，**按住**手機畫面上的麥克風按鈕自然說話即可即時轉成繁體中文文字，說完放開即可。
-4. **暫停或結束**：
-   - 長按模式下放開按鈕即自動靜音待機；連續收音模式下亦可隨時在手機畫面、電腦桌面介面或系統匣右鍵選單一鍵**靜音**。
-
-### 為什麼 Windows 語音輸入（`Win + H`）會變成簡體中文？如何改為繁體中文？
-
-**Portable Mic 本身只負責即時傳輸你的純語音訊號**，完全不會做任何簡繁轉換；辨識出來的文字是簡體還是繁體，**100% 取決於 Windows 語音輸入當下使用的系統輸入法／語言**。
-
-如果你的電腦是英文版 Windows，或先前曾安裝過簡體中文鍵盤，按下 `Win + H` 時若目前作用中的輸入法是「中文（簡體）」就會輸出簡體字。請依下列步驟改為繁體中文：
-
-1. 開啟 Windows **Settings（設定）** → **Time & language（時間與語言）** → **Language & region（語言與地區）**。
-2. 點選 **Add a language（新增語言）**，搜尋並新增 **Chinese (Traditional, Taiwan)／中文（繁體，台灣）**。
-3. 安裝時請務必勾選（或在安裝後進入該語言的 `Language options` 下載）**Speech（語音）** 語音辨識套件，並確認已啟用繁體中文鍵盤（例如微軟注音）。
-4. 回到要打字的視窗，按下 **`Win + Space`**（或點選工作列右下角輸入法圖示）切換至 **繁體中文（台灣）注音輸入法**。
-5. 再次按下 **`Win + H`** 開始語音輸入，即可準確辨識並輸出**繁體中文**！
-
-> **Antigravity 繁體中文語音輸入小技巧**：  
-> Antigravity 介面內建的麥克風按鈕使用其內建語音辨識，目前容易輸出簡體中文。只要在 **Antigravity 的文字輸入框裡直接按 `Win + H`**（確認已切換至繁體中文注音鍵盤），即可改走 Windows 繁體中文語音輸入，並自動觸發本工具的 `Win + H` 自動聯動，免碰手機直接輸入流暢繁體中文！
+1. **獨立通道直寫，絕不更動預設喇叭**：使用 `winmm.dll`（`waveOutOpen`）直接以裝置 ID 將語音寫入 `CABLE Input`，完全不修改 Windows 預設播放裝置，音樂、影片與遊戲聲音繼續從你的實體喇叭／耳機播出。
+2. **即時「音響保護」監控與一鍵恢復**：內建 `AudioOutputGuard` 透過 Core Audio COM 唯讀監控系統預設輸出：
+   - **安全狀態（綠色）**：顯示目前正常運作的實體音響名稱，不做任何系統修改。
+   - **異常警示（橘／紅色）**：若系統或驅動意外將預設播放切換到虛擬裝置，立即警示並提供 **「一鍵恢復實體音響」** 按鈕（系統匣右鍵選單亦提供相同功能）。
 
 ---
 
-## 為何不會再影響實體音響？「音響保護」機制說明
+## 專案目錄結構
 
-許多使用者安裝 VB-Audio Virtual Cable 後，常遇到**「電腦喇叭突然完全沒聲音」**的困擾。原因在於：
-- VB-Audio 安裝後會新增一個名為 `CABLE Input` 的虛擬「播放裝置」，Windows 有時會自動把系統**預設播放裝置（Default Playback Device）**切換到這個虛擬裝置，導致原本應該從實體喇叭或耳機播放的音樂、影片聲音全被送進虛擬通道裡而聽不到。
-
-**Portable Mic 從架構與防護兩層面徹底解決此問題：**
-
-1. **獨立通道直寫，絕不更動系統預設喇叭**：  
-   程式使用 Windows 多媒體底層介面（`winmm.dll` 的 `waveOutOpen`）直接指定裝置 ID，將手機傳來的聲音精準寫入 `CABLE Input`，**完全不會修改 Windows 的預設播放裝置**。因此你的音樂、YouTube、遊戲音效會繼續正常從原本的實體音響或耳機播出，互不干擾。
-2. **即時「音響保護」偵測與一鍵恢復**：  
-   內建 `AudioOutputGuard`（透過 Windows Core Audio COM 介面唯讀監控系統預設播放裝置）：
-   - **安全狀態（綠色）**：顯示目前正常運作中的實體音響名稱（例如：`實體音響正常：Speakers (...)`），此時不會對系統做任何更動。
-   - **異常警示（橘／紅色）**：若 Windows 更新或驅動重新載入時意外把預設播放裝置切到 `CABLE Input` 等虛擬裝置，介面會立刻發出醒目警示，並啟用 **「一鍵恢復實體音響」** 按鈕（系統匣右鍵選單亦提供相同功能），點一下即可立刻切回原本的實體喇叭。
+```text
+.
+├── src/
+│   ├── Program.cs                  # 程式進入點、單一實例喚起、--smoke-test / --screenshot
+│   ├── Shared/
+│   │   └── Contracts.cs            # 跨模組共享契約（namespace AirMic）
+│   ├── Audio/
+│   │   ├── JitterBuffer.cs         # 48kHz 環狀抗抖動緩衝、增益截斷、4ms 防爆音淡入淡出
+│   │   ├── WaveOutBridge.cs        # winmm.dll 背景直寫虛擬麥克風驅動
+│   │   ├── AudioOutputGuard.cs     # Core Audio COM 實體音響保護與一鍵恢復
+│   │   └── MicCaptureMonitor.cs    # WASAPI 事件驅動 Win+H / 錄音工作階段自動聯動偵測
+│   ├── Server/
+│   │   ├── CertHelper.cs           # 區域網路 IP 偵測與免管理員自簽憑證快取管理
+│   │   └── MicHttpsServer.cs       # TcpListener + SslStream 本地 HTTPS 與 RFC 6455 WebSocket
+│   └── UI/
+│       ├── Localization.cs         # 強制預設繁體中文（zh-TW）與即時中英切換
+│       ├── ConfigStore.cs          # config.json 讀寫持久化
+│       ├── QrCodeGenerator.cs      # 純 C# 5.0 ISO/IEC 18004 QR Code 編碼器
+│       └── MainForm.cs             # 深色極簡卡片式 WinForms 介面與系統匣常駐
+├── mobile-web/                     # Android Chrome 行動端靜態資源
+│   ├── index.html / style.css / app.js / pcm-processor.js / manifest.json / sw.js
+│   └── icons/                      # 跨端統一現代麥克風圖示（SVG / 192 / 512 / maskable）
+├── scripts/
+│   ├── build.ps1                   # 免 SDK 單鍵建置腳本（含 .ico 產生與嵌入）
+│   └── generate-cert.ps1           # CurrentUser 免管理員自簽憑證腳本（附 OpenSSL 備援）
+├── tests/
+│   ├── RunTests.cs                 # 9 項完整自動化單元與端對端測試（嚴格 C# 5.0）
+│   └── run-tests.ps1               # 一鍵編譯與執行測試腳本
+├── docs/
+│   └── ui-preview.png              # 桌面介面實機截圖
+└── .gitignore                      # 忽略建置產物、本機憑證私鑰（*.pfx）與 config.json
+```
 
 ---
 
 ## 建置與自動化測試
 
-本專案使用 Windows 內建的 .NET Framework 4.x 編譯器（`C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe`），**無須額外安裝 .NET SDK 或 Visual Studio**。
-
-### 編譯專案
+### 建置執行檔
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\build.ps1
 ```
-輸出目錄為 `dist\`，包含 `PortableMic.exe`、`mobile-web\` 與 `scripts\generate-cert.ps1`。
 
-### 執行自動化測試
+### 執行 9 項自動化測試
 ```powershell
 powershell -ExecutionPolicy Bypass -File tests\run-tests.ps1
 ```
-自動化測試涵蓋：
-- `JitterBuffer`：48kHz Int16 PCM 寫入/讀取、緩衝不足補靜音、過載延遲上限裁切、增益與削波保護、靜音與 RMS 音量計算、以及靜音→解除靜音切換清除殘留舊資料與平滑淡入（防爆音）。
-- `MicCaptureMonitor`：驗證 `Off`／`VoiceTypingOnly`（白名單 `TextInputHost`/`VoiceAccess`/`InputApp`，擋下 `chrome`/`SystemSettings`）／`AnyCaptureApp`（放行一般程式並排除 `pid=0`、系統音效、`SystemSettings`、`rundll32`、`mmc`、`PortableMic`）規則，以及本機唯讀 `CaptureDeviceReady` 偵測。
-- `Localization`：強制在 `en-US` 執行緒文化下驗證預設語言仍為 `zh-TW`（繁體中文），以及中英文即時切換。
-- `QrCodeGenerator`：驗證產生有效且非空白的正方形 QR Code 點陣圖。
-- `MicHttpsServer` 端對端測試：啟動本機自簽 HTTPS 伺服器、驗證首頁繁體中文 HTML、驗證 `/manifest.json`（含 `"id": "/"` 與 PNG 圖示置前）、`/icons/icon-192.png`、`/icons/icon.svg`、`/sw.js` 與路徑遍歷防禦（403/404）、RFC 6455 WebSocket 握手、`ping`/`pong`、`SendRemotePtt` 下發與重連狀態補發、`armed` 狀態同步及 440Hz PCM 封包收發一致性。
-- `AudioOutputGuard` 唯讀檢查：驗證偵測 `VB-Audio Virtual Cable`（`CABLE Input`）並回報目前預設實體播放裝置，且不更動使用者系統設定。
+
+測試涵蓋範圍：
+1. `Localization_DefaultZhTwOnEnUsAndSwitching`：強制在 `en-US` 執行緒文化下驗證預設語言仍為 `zh-TW`（`AirMic 隨身麥克風`）且中英即時切換正常。
+2. `JitterBuffer_PushPullUnderrunOverflowGainMuteRms`：48 kHz Int16 PCM 寫讀、Underrun 補零、240 ms 溢位丟棄最舊音框、Gain 飽和截斷、Mute 與 RMS 音量計算。
+3. `JitterBuffer_MuteToUnmuteClearsOldBufferAndFadesIn`：靜音切回開麥時清空殘留舊音訊，並套用 4 ms（192 samples）嚴格單調淡入防爆音。
+4. `MicCaptureMonitor_TriggerRulesAndReadOnlyDeviceCheck`：驗證 `Off`、`VoiceTypingOnly`（白名單 `TextInputHost`/`VoiceAccess`/`InputApp`）、`AnyCaptureApp`（排除系統設定與 `AirMic` 本身），以及本機唯讀掛載 `CABLE Output`。
+5. `QrCodeGenerator_GeneratesValidSquareBitmap`：驗證產生含白邊靜默區的有效正方形 QR Code 點陣圖。
+6. `MicHttpsServer_EndToEndHttpsAndRfc6455WebSocket`：本機自簽 HTTPS `GET /` 繁中首頁、RFC 6455 `/ws` 握手、JSON `ping`→`pong`、控制幀 `0x9`→`0xA` 及 440 Hz 1920 B 遮罩二進位 PCM 精確還原。
+7. `MicHttpsServer_PwaAssetsAndPathTraversalDefense`：驗證 `/manifest.json`（含 `"id": "/"`、PNG 圖示置前、`AirMic` 名稱）、`/icons/icon-192.png`、`/icons/icon.svg`、`/sw.js` MIME 與路徑遍歷防禦（`403/404`）。
+8. `MicHttpsServer_RemotePttArmedAndReconnectSync`：驗證 `armed` 狀態回報、`SendRemotePtt` 下發、斷線重置與手機重連後自動補發目前聯動狀態。
+9. `AudioOutputGuard_ReadOnlyCheckDetectsVirtualAndDefault`：唯讀驗證偵測 `VB-Audio Virtual Cable` 與目前實體預設喇叭，且絕不更動系統設定。
 
 ---
 
-## 常見問題排解
+## 常見問題排解（FAQ）
 
-- **手機掃碼後網頁打不開 / 連線逾時**：
-  - 確認手機與電腦連到同一個 Wi-Fi 網段（部分路由器會開啟「AP 隔離 / 訪客網路」，請切換回主 Wi-Fi）。
-  - 確認 Windows 防火牆已允許 `PortableMic.exe` 通過私人網路（預設使用連接埠 `8443`）。
-- **手機開啟後提示無法取得麥克風權限**：
-  - 請確認網址開頭為 `https://`（非 `http://`），並在 Chrome 網址列左側圖示中允許「麥克風」權限。
-- **看不到 `CABLE Input` 虛擬麥克風輸出裝置（顯示已停用或未偵測到）**：
-  - 若過去曾為了避免影響喇叭而在 Windows 音效設定中手動停用 VB-Audio Virtual Cable，請按 `Win + R` 輸入 `mmsys.cpl` 開啟「聲音」視窗：
-    - 於「播放」分頁空白處按右鍵勾選「顯示已停用的裝置」，將 `CABLE Input (VB-Audio Virtual Cable)` 按右鍵**啟用**（注意：**不要**設為預設裝置，保持原本的實體喇叭為預設裝置即可）。
-    - 於「錄製」分頁將 `CABLE Output (VB-Audio Virtual Cable)` 按右鍵**啟用**並設為預設裝置。
-  - 完成後點選程式介面「虛擬麥克風輸出」旁的重新整理按鈕即可自動選取。
-- **電腦端有看到音量條跳動，但 `Win + H` 或通訊軟體沒收到聲音**：
-  - 請確認 Windows「設定 → 系統 → 音效 → 輸入」已選擇 `CABLE Output (VB-Audio Virtual Cable)`，且未在系統音效設定中被靜音。
-  - 若該軟體獨立管理音訊裝置（如 Discord、Teams、OBS），請於該軟體的「語音輸入裝置」中手動選取 `CABLE Output`。
+<details>
+<summary><strong>1. 為什麼 Windows 語音輸入（<code>Win + H</code>）會變成簡體中文？如何改為繁體中文？</strong></summary>
+
+AirMic 只傳輸純語音，文字辨識完全由 Windows 語音輸入當下的輸入法語言決定。若系統作用中的鍵盤是簡體中文就會輸出簡體字，請依以下步驟切換為繁體中文：
+1. 開啟 Windows **Settings（設定）** → **Time & language（時間與語言）** → **Language & region（語言與地區）**。
+2. 點選 **Add a language（新增語言）**，新增 **Chinese (Traditional, Taiwan)／中文（繁體，台灣）**，並務必於其 `Language options` 下載 **Speech（語音）** 套件與繁體中文注音鍵盤。
+3. 回到要輸入的視窗，按下 **`Win + Space`** 切換至 **繁體中文（台灣）注音輸入法**。
+4. 再按 **`Win + H`** 說話，即可準確輸出繁體中文（於 Antigravity 輸入框內亦同）。
+</details>
+
+<details>
+<summary><strong>2. 看不到 <code>CABLE Input</code> 或顯示「未啟用虛擬麥克風（已停用）」怎麼辦？</strong></summary>
+
+若過去曾為了避免喇叭無聲而在 Windows 音效設定中手動停用 VB-Audio Virtual Cable，請按 `Win + R` 輸入 `mmsys.cpl` 開啟「聲音」視窗：
+- 於 **「播放」** 分頁空白處按右鍵勾選「顯示已停用的裝置」，對 `CABLE Input (VB-Audio Virtual Cable)` 按右鍵 **啟用**（注意：**不要**設為預設裝置，保留原本的實體喇叭為預設裝置）。
+- 於 **「錄製」** 分頁對 `CABLE Output (VB-Audio Virtual Cable)` 按右鍵 **啟用** 並設為預設裝置。
+- 回到 AirMic 點選「虛擬麥克風輸出」旁的重新整理按鈕即可自動選取。
+</details>
+
+<details>
+<summary><strong>3. 手機掃碼後網頁打不開或連線逾時？</strong></summary>
+
+- 確認手機與電腦連至同一個 Wi-Fi 網段（部分路由器訪客網路會啟用 AP 隔離，請切回主 Wi-Fi）。
+- 確認 Windows 防火牆已允許 `AirMic.exe` 通過私人網路（預設連接埠 `8443`）。
+</details>
+
+<details>
+<summary><strong>4. 電腦端看得到音量條跳動，但通訊軟體或 <code>Win + H</code> 沒收到聲音？</strong></summary>
+
+- 確認 Windows「設定 → 系統 → 音效 → 輸入」已選擇 `CABLE Output (VB-Audio Virtual Cable)` 且未被靜音。
+- 若目標軟體（如 Discord、Teams、OBS）獨立管理麥克風裝置，請於該軟體設定中手動選取 `CABLE Output`。
+</details>

@@ -7,7 +7,7 @@ using System.Drawing.Text;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
-namespace PortableMic
+namespace AirMic
 {
     public class MainForm : Form
     {
@@ -927,7 +927,7 @@ namespace PortableMic
         private void ApplyLocalization()
         {
             this.Text = Localization.Get("AppTitle");
-            _titleLabel.Text = Localization.Get("AppTitle");
+            _titleLabel.Text = Localization.Get("HeaderTitle");
             _subtitleLabel.Text = Localization.Get("AppSubtitle");
             _langToggle.IsTraditionalChinese = Localization.IsTraditionalChinese;
             _toolTip.SetToolTip(_langToggle, Localization.Get("LangSwitchTooltip"));

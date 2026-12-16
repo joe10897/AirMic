@@ -3,7 +3,7 @@
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $srcDir = Join-Path $repoRoot 'src'
 $testCs = Join-Path $PSScriptRoot 'RunTests.cs'
-$tempOutDir = Join-Path $env:TEMP ("portable-mic-tests-" + [Guid]::NewGuid().ToString('N'))
+$tempOutDir = Join-Path $env:TEMP ("airmic-tests-" + [Guid]::NewGuid().ToString('N'))
 $testExe = Join-Path $tempOutDir 'RunTests.exe'
 $cscPath = 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 
@@ -28,7 +28,7 @@ try {
     $cscArgs = @(
         '/nologo',
         '/target:exe',
-        '/main:PortableMic.Tests.RunTests',
+        '/main:AirMicTests.RunTests',
         '/utf8output',
         "/out:$testExe",
         '/reference:System.dll',

@@ -9,7 +9,7 @@
   const PING_INTERVAL_LIVE_MS = 2000;
   const PING_INTERVAL_IDLE_MS = 5000;
   const OLED_SHIFT_INTERVAL_MS = 60000;
-  const MODE_STORAGE_KEY = 'portableMic.inputMode';
+  const MODE_STORAGE_KEY = 'airmic_input_mode';
 
   // UI 元素
   const brandDot = document.getElementById('brandDot');

@@ -5,7 +5,7 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Threading;
 
-namespace PortableMic
+namespace AirMic
 {
     /// <summary>
     /// 透過 Windows Core Audio WASAPI（eCapture + IAudioSessionManager2）事件驅動監聽
@@ -55,6 +55,7 @@ namespace PortableMic
             "SystemSettings",
             "rundll32",
             "mmc",
+            "AirMic",
             "PortableMic",
             "audiodg",
             "Idle",
@@ -208,7 +209,7 @@ namespace PortableMic
                 _modeChangedRequested = false;
 
                 _monitorThread = new Thread(MonitorLoop);
-                _monitorThread.Name = "PortableMic.CaptureMonitor";
+                _monitorThread.Name = "AirMic.CaptureMonitor";
                 _monitorThread.IsBackground = true;
                 try
                 {

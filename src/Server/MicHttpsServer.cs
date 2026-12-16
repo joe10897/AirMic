@@ -12,7 +12,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
 
-namespace PortableMic
+namespace AirMic
 {
     /// <summary>
     /// 使用 TcpListener + SslStream 實作的本地 HTTPS 靜態檔案與 RFC 6455 WebSocket 伺服器（不需系統管理員權限）。

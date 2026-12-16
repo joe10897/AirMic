@@ -1,6 +1,6 @@
 using System;
 
-namespace PortableMic
+namespace AirMic
 {
     /// <summary>
     /// 執行緒安全的 PCM 音訊環狀緩衝區（Jitter Buffer）。

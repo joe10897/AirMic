@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "隨身麥克風",
-  "short_name": "隨身麥克風",
-  "description": "將 Android 手機變成低延遲 Windows 無線麥克風，支援 Win+H 自動聯動",
+  "name": "AirMic 隨身麥克風",
+  "short_name": "AirMic",
+  "description": "AirMic — 將 Android 手機變成低延遲 Windows 無線麥克風，支援 Win+H 自動聯動",
   "lang": "zh-Hant",
   "start_url": "/",
   "scope": "/",

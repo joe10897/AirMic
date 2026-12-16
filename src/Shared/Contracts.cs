@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace PortableMic
+namespace AirMic
 {
     /// <summary>
     /// PC 端自動聯動手機收音的觸發模式。
@@ -129,7 +129,7 @@ namespace PortableMic
             TargetVirtualDeviceName = string.Empty;
             PreferredPhysicalSpeakerId = string.Empty;
             MinimizeToTray = true;
-            AutoTriggerMode = (int)PortableMic.AutoTriggerMode.VoiceTypingOnly;
+            AutoTriggerMode = (int)AirMic.AutoTriggerMode.VoiceTypingOnly;
         }
     }
 

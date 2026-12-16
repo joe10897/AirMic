@@ -9,11 +9,11 @@ using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
 
-namespace PortableMic
+namespace AirMic
 {
     public static class CertHelper
     {
-        public const string DefaultCertPassword = "portable-mic";
+        public const string DefaultCertPassword = "airmic";
 
         private static readonly string[] VirtualAdapterKeywords = new string[]
         {
@@ -304,7 +304,7 @@ namespace PortableMic
             if (string.IsNullOrWhiteSpace(pfxPath))
             {
                 string baseDir = AppDomain.CurrentDomain.BaseDirectory;
-                return Path.Combine(baseDir, "portable-mic.pfx");
+                return Path.Combine(baseDir, "airmic.pfx");
             }
             return Path.GetFullPath(pfxPath);
         }
@@ -475,7 +475,7 @@ namespace PortableMic
             sb.AppendLine("if ($ip -ne '127.0.0.1') { $san = '2.5.29.17={text}IPAddress=' + $ip + '&IPAddress=127.0.0.1&DNS=localhost' }");
             sb.AppendLine("$c = $null");
             sb.AppendLine("try {");
-            sb.AppendLine("  $c = New-SelfSignedCertificate -Subject ('CN=PortableMic (' + $ip + ')') -CertStoreLocation 'Cert:\\CurrentUser\\My' -KeyAlgorithm RSA -KeyLength 2048 -HashAlgorithm SHA256 -KeyExportPolicy Exportable -NotBefore (Get-Date).AddDays(-1) -NotAfter (Get-Date).AddYears(3) -FriendlyName 'PortableMic Local HTTPS' -TextExtension @($san)");
+            sb.AppendLine("  $c = New-SelfSignedCertificate -Subject ('CN=AirMic Local (' + $ip + ')') -CertStoreLocation 'Cert:\\CurrentUser\\My' -KeyAlgorithm RSA -KeyLength 2048 -HashAlgorithm SHA256 -KeyExportPolicy Exportable -NotBefore (Get-Date).AddDays(-1) -NotAfter (Get-Date).AddYears(3) -FriendlyName 'AirMic Local HTTPS' -TextExtension @($san)");
             sb.AppendLine("  $sp = ConvertTo-SecureString -String $pwd -Force -AsPlainText");
             sb.AppendLine("  Export-PfxCertificate -Cert $c -FilePath $outPfx -Password $sp -Force | Out-Null");
             sb.AppendLine("} finally {");
@@ -505,7 +505,7 @@ namespace PortableMic
                 opensslPath = "openssl.exe";
             }
 
-            string tempDir = Path.Combine(Path.GetTempPath(), "portable-mic-cert-" + Guid.NewGuid().ToString("N"));
+            string tempDir = Path.Combine(Path.GetTempPath(), "airmic-cert-" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(tempDir);
 
             try
@@ -522,7 +522,7 @@ namespace PortableMic
                 cnf.AppendLine("distinguished_name = dn");
                 cnf.AppendLine("x509_extensions = v3_ext");
                 cnf.AppendLine("[dn]");
-                cnf.AppendLine("CN = PortableMic");
+                cnf.AppendLine("CN = AirMic Local");
                 cnf.AppendLine("[v3_ext]");
                 cnf.AppendLine("basicConstraints = CA:FALSE");
                 cnf.AppendLine("keyUsage = digitalSignature, keyEncipherment");

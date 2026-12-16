@@ -10,9 +10,9 @@ using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading;
-using PortableMic;
+using AirMic;
 
-namespace PortableMic.Tests
+namespace AirMicTests
 {
     public static class RunTests
     {
@@ -22,7 +22,7 @@ namespace PortableMic.Tests
         public static int Main(string[] args)
         {
             Console.OutputEncoding = Encoding.UTF8;
-            Console.WriteLine("=== Portable Mic 自動化測試開始 ===");
+            Console.WriteLine("=== AirMic 自動化測試開始 ===");
 
             string repoRoot = FindRepoRoot();
             Console.WriteLine(string.Format("專案根目錄：{0}", repoRoot));
@@ -87,7 +87,8 @@ namespace PortableMic.Tests
                 // 初始狀態未呼叫任何切換前，即應為 zh-TW
                 AssertEqual(Localization.LangZhTw, Localization.CurrentLanguage, "在 en-US 系統文化下初始語言必須為 zh-TW");
                 AssertTrue(Localization.IsTraditionalChinese, "IsTraditionalChinese 預設必須為 true");
-                AssertEqual("隨身麥克風", Localization.Get("AppTitle"), "預設標題必須為繁體中文「隨身麥克風」");
+                AssertEqual("AirMic 隨身麥克風", Localization.Get("AppTitle"), "預設標題必須為繁體中文「AirMic 隨身麥克風」");
+                AssertEqual("AirMic", Localization.Get("HeaderTitle"), "預設主標頭應為 AirMic");
                 AssertEqual("等待 Android 掃碼連線", Localization.Get("StatusWaiting"), "預設等待文案應為繁體中文");
 
                 // 驗證 ConfigStore 預設語言亦強制為 zh-TW
@@ -106,14 +107,14 @@ namespace PortableMic.Tests
                     Localization.SetLanguage("en-US");
                     AssertEqual(Localization.LangEnUs, Localization.CurrentLanguage, "切換後語言應為 en-US");
                     AssertTrue(!Localization.IsTraditionalChinese, "切換至 en-US 後 IsTraditionalChinese 應為 false");
-                    AssertEqual("Portable Mic", Localization.Get("AppTitle"), "英文模式下標題應為 Portable Mic");
+                    AssertEqual("AirMic", Localization.Get("AppTitle"), "英文模式下標題應為 AirMic");
                     AssertEqual(1, changeCount, "切換至 en-US 應觸發一次 LanguageChanged 事件");
 
                     // 切換回 zh-TW
                     string toggled = Localization.ToggleLanguage();
                     AssertEqual(Localization.LangZhTw, toggled, "ToggleLanguage 應切回 zh-TW");
                     AssertEqual(Localization.LangZhTw, Localization.CurrentLanguage, "切回後語言應為 zh-TW");
-                    AssertEqual("隨身麥克風", Localization.Get("AppTitle"), "切回後標題應為繁體中文「隨身麥克風」");
+                    AssertEqual("AirMic 隨身麥克風", Localization.Get("AppTitle"), "切回後標題應為繁體中文「AirMic 隨身麥克風」");
                     AssertEqual(2, changeCount, "切回 zh-TW 應再觸發一次 LanguageChanged 事件");
 
                     // 驗證 ResetToDefault 在 en-US 文化下仍為 zh-TW
@@ -326,8 +327,12 @@ namespace PortableMic.Tests
                 "AnyCaptureApp 必須排除 rundll32");
             AssertTrue(!MicCaptureMonitor.ShouldTriggerForProcess(AutoTriggerMode.AnyCaptureApp, 2006, "mmc", false),
                 "AnyCaptureApp 必須排除 mmc");
+            AssertTrue(!MicCaptureMonitor.ShouldTriggerForProcess(AutoTriggerMode.AnyCaptureApp, 2007, "AirMic", false),
+                "AnyCaptureApp 必須排除 AirMic");
+            AssertTrue(!MicCaptureMonitor.ShouldTriggerForProcess(AutoTriggerMode.AnyCaptureApp, 2007, "AirMic.exe", false),
+                "AnyCaptureApp 必須排除 AirMic.exe");
             AssertTrue(!MicCaptureMonitor.ShouldTriggerForProcess(AutoTriggerMode.AnyCaptureApp, 2007, "PortableMic", false),
-                "AnyCaptureApp 必須排除 PortableMic");
+                "AnyCaptureApp 必須相容排除舊名 PortableMic");
             AssertTrue(!MicCaptureMonitor.ShouldTriggerForProcess(AutoTriggerMode.AnyCaptureApp, 2008, "audiodg", false),
                 "AnyCaptureApp 必須排除 audiodg");
 
@@ -400,12 +405,14 @@ namespace PortableMic.Tests
 
         private static void TestMicHttpsServerEndToEnd(string repoRoot)
         {
+            AssertEqual("airmic", CertHelper.DefaultCertPassword, "CertHelper 預設密碼應為 airmic");
+
             string webRoot = Path.Combine(repoRoot, "mobile-web");
             AssertTrue(Directory.Exists(webRoot), "找不到 mobile-web 目錄：" + webRoot);
 
-            string tempDir = Path.Combine(Path.GetTempPath(), "pm-e2e-" + Guid.NewGuid().ToString("N"));
+            string tempDir = Path.Combine(Path.GetTempPath(), "airmic-e2e-" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(tempDir);
-            string certPath = Path.Combine(tempDir, "test-cert.pfx");
+            string certPath = Path.Combine(tempDir, "airmic-test.pfx");
 
             using (MicHttpsServer server = new MicHttpsServer())
             {
@@ -444,8 +451,8 @@ namespace PortableMic.Tests
                             string httpResponse = ReadAllUtf8(ssl);
                             AssertTrue(httpResponse.StartsWith("HTTP/1.1 200", StringComparison.Ordinal),
                                 "GET / 必須回傳 HTTP/1.1 200 OK");
-                            AssertTrue(httpResponse.IndexOf("隨身麥克風", StringComparison.Ordinal) >= 0,
-                                "GET / 回應內容必須包含繁體中文「隨身麥克風」");
+                            AssertTrue(httpResponse.IndexOf("AirMic 隨身麥克風", StringComparison.Ordinal) >= 0,
+                                "GET / 回應內容必須包含繁體中文「AirMic 隨身麥克風」");
                             AssertTrue(httpResponse.IndexOf("zh-Hant", StringComparison.Ordinal) >= 0,
                                 "GET / 回應 HTML 應標示繁體中文 zh-Hant");
                         }
@@ -460,7 +467,7 @@ namespace PortableMic.Tests
                         {
                             ssl.AuthenticateAsClient("localhost", null, SslProtocols.Tls12 | SslProtocols.Tls11 | SslProtocols.Tls, false);
 
-                            string wsKey = Convert.ToBase64String(Encoding.ASCII.GetBytes("PortableMicTest1"));
+                            string wsKey = Convert.ToBase64String(Encoding.ASCII.GetBytes("AirMicTestKey001"));
                             string upgradeReq =
                                 "GET /ws HTTP/1.1\r\n" +
                                 "Host: localhost:" + server.Port + "\r\n" +
@@ -547,9 +554,9 @@ namespace PortableMic.Tests
             string webRoot = Path.Combine(repoRoot, "mobile-web");
             AssertTrue(Directory.Exists(webRoot), "找不到 mobile-web 目錄：" + webRoot);
 
-            string tempDir = Path.Combine(Path.GetTempPath(), "pm-pwa-" + Guid.NewGuid().ToString("N"));
+            string tempDir = Path.Combine(Path.GetTempPath(), "airmic-pwa-" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(tempDir);
-            string certPath = Path.Combine(tempDir, "test-pwa-cert.pfx");
+            string certPath = Path.Combine(tempDir, "airmic-pwa.pfx");
 
             using (MicHttpsServer server = new MicHttpsServer())
             {
@@ -566,8 +573,11 @@ namespace PortableMic.Tests
                     AssertTrue(manifestHeaders.IndexOf("application/manifest+json", StringComparison.OrdinalIgnoreCase) >= 0,
                         "GET /manifest.json Content-Type 必須為 application/manifest+json，實際：" + manifestHeaders);
                     string manifestText = Encoding.UTF8.GetString(manifestBody);
-                    AssertTrue(manifestText.IndexOf("隨身麥克風", StringComparison.Ordinal) >= 0,
-                        "manifest.json 必須包含繁體中文名稱「隨身麥克風」");
+                    AssertTrue(manifestText.IndexOf("AirMic 隨身麥克風", StringComparison.Ordinal) >= 0,
+                        "manifest.json 必須包含繁體中文名稱「AirMic 隨身麥克風」");
+                    AssertTrue(manifestText.IndexOf("\"short_name\"", StringComparison.Ordinal) >= 0 &&
+                               manifestText.IndexOf("AirMic", StringComparison.Ordinal) >= 0,
+                        "manifest.json 必須包含 short_name AirMic");
                     AssertTrue(manifestText.IndexOf("standalone", StringComparison.OrdinalIgnoreCase) >= 0,
                         "manifest.json 必須設定 display: standalone");
                     AssertTrue(manifestText.IndexOf("\"id\"", StringComparison.Ordinal) >= 0 &&
@@ -647,9 +657,9 @@ namespace PortableMic.Tests
         private static void TestMicHttpsServerRemotePttSync(string repoRoot)
         {
             string webRoot = Path.Combine(repoRoot, "mobile-web");
-            string tempDir = Path.Combine(Path.GetTempPath(), "pm-rptt-" + Guid.NewGuid().ToString("N"));
+            string tempDir = Path.Combine(Path.GetTempPath(), "airmic-rptt-" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(tempDir);
-            string certPath = Path.Combine(tempDir, "test-rptt-cert.pfx");
+            string certPath = Path.Combine(tempDir, "airmic-rptt.pfx");
 
             using (MicHttpsServer server = new MicHttpsServer())
             {
@@ -769,7 +779,7 @@ namespace PortableMic.Tests
         {
             SslStream ssl = new SslStream(client.GetStream(), false, AcceptAnyCertificate);
             ssl.AuthenticateAsClient("localhost", null, SslProtocols.Tls12 | SslProtocols.Tls11 | SslProtocols.Tls, false);
-            string wsKey = Convert.ToBase64String(Encoding.ASCII.GetBytes("PortableMicRptt1"));
+            string wsKey = Convert.ToBase64String(Encoding.ASCII.GetBytes("AirMicRpttKey001"));
             string upgradeReq =
                 "GET /ws HTTP/1.1\r\n" +
                 "Host: localhost:" + port + "\r\n" +

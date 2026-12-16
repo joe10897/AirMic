@@ -1,0 +1,29 @@
+# Build & distribution outputs
+dist/
+obj/
+bin/
+
+# Local certificates & private keys (never commit!)
+certs/
+*.pfx
+*.pfx.ip
+*.key
+*.crt
+*.pem
+
+# User runtime configuration
+config.json
+
+# Compiled binaries, debug symbols & generated icons
+*.exe
+*.dll
+*.pdb
+*.ico
+
+# IDE & OS temporary files
+*.user
+*.suo
+.vs/
+Thumbs.db
+Desktop.ini
+.DS_Store

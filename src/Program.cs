@@ -6,7 +6,7 @@ using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Forms;
 
-namespace PortableMic
+namespace AirMic
 {
     public static class Program
     {
@@ -60,7 +60,7 @@ namespace PortableMic
             }
 
             bool createdNew;
-            using (Mutex singleInstance = new Mutex(true, "Local\\PortableMic_SingleInstance", out createdNew))
+            using (Mutex singleInstance = new Mutex(true, "Local\\AirMic_SingleInstance", out createdNew))
             {
                 string baseDir = AppDomain.CurrentDomain.BaseDirectory;
                 ConfigStore configStore = new ConfigStore(Path.Combine(baseDir, "config.json"));
@@ -86,7 +86,7 @@ namespace PortableMic
                 }
 
                 string webRoot = ResolveWebRoot(baseDir);
-                string certPath = Path.Combine(baseDir, "certs", "portable-mic.pfx");
+                string certPath = Path.Combine(baseDir, "certs", "airmic.pfx");
 
                 WaveOutBridge audioBridge = new WaveOutBridge();
                 AudioOutputGuard audioGuard = new AudioOutputGuard();
@@ -103,7 +103,7 @@ namespace PortableMic
                 {
                     try
                     {
-                        activateEvent = new EventWaitHandle(false, EventResetMode.AutoReset, "Local\\PortableMic_ActivateEvent");
+                        activateEvent = new EventWaitHandle(false, EventResetMode.AutoReset, "Local\\AirMic_ActivateEvent");
                     }
                     catch
                     {
@@ -143,7 +143,7 @@ namespace PortableMic
                                 }
                             });
                             activationThread.IsBackground = true;
-                            activationThread.Name = "PortableMic.SingleInstanceListener";
+                            activationThread.Name = "AirMic.SingleInstanceListener";
                             activationThread.Start();
                         }
 
@@ -177,7 +177,7 @@ namespace PortableMic
         {
             try
             {
-                using (EventWaitHandle existingEvent = EventWaitHandle.OpenExisting("Local\\PortableMic_ActivateEvent"))
+                using (EventWaitHandle existingEvent = EventWaitHandle.OpenExisting("Local\\AirMic_ActivateEvent"))
                 {
                     existingEvent.Set();
                     return true;

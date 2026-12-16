@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 
-namespace PortableMic
+namespace AirMic
 {
     /// <summary>
     /// 透過 Windows Core Audio COM 介面監控與保護系統預設實體喇叭輸出。

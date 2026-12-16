@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'portable-mic-static-v2';
+const CACHE_NAME = 'airmic-shell-v1';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -23,6 +23,7 @@ self.addEventListener('install', (event) => {
 });
 
 self.addEventListener('activate', (event) => {
+  // 清除舊版快取（含先前 portable-mic-* 版本）
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(

@@ -1,12 +1,12 @@
 ﻿param(
     [Parameter(Mandatory = $false)]
-    [string]$PfxPath = "cert.pfx",
+    [string]$PfxPath = "airmic.pfx",
 
     [Parameter(Mandatory = $false)]
     [string]$LanIp = "127.0.0.1",
 
     [Parameter(Mandatory = $false)]
-    [string]$Password = "portable-mic"
+    [string]$Password = "airmic"
 )
 
 $ErrorActionPreference = "Stop"
@@ -43,7 +43,7 @@ function New-CertWithPowerShell {
     $cert = $null
     try {
         $cert = New-SelfSignedCertificate `
-            -Subject "CN=PortableMic ($Ip)" `
+            -Subject "CN=AirMic Local ($Ip)" `
             -CertStoreLocation "Cert:\CurrentUser\My" `
             -KeyAlgorithm RSA `
             -KeyLength 2048 `
@@ -51,7 +51,7 @@ function New-CertWithPowerShell {
             -KeyExportPolicy Exportable `
             -NotBefore (Get-Date).AddDays(-1) `
             -NotAfter (Get-Date).AddYears(3) `
-            -FriendlyName "PortableMic Local HTTPS" `
+            -FriendlyName "AirMic Local HTTPS" `
             -TextExtension @($sanExt)
 
         $securePwd = ConvertTo-SecureString -String $PwdText -Force -AsPlainText
@@ -99,7 +99,7 @@ function New-CertWithOpenSsl {
         throw "找不到 OpenSSL 執行檔，無法產生自簽憑證。"
     }
 
-    $tempDir = Join-Path ([System.IO.Path]::GetTempPath()) ("portable-mic-cert-" + [Guid]::NewGuid().ToString("N"))
+    $tempDir = Join-Path ([System.IO.Path]::GetTempPath()) ("airmic-cert-" + [Guid]::NewGuid().ToString("N"))
     New-Item -ItemType Directory -Path $tempDir -Force | Out-Null
 
     try {
@@ -123,7 +123,7 @@ function New-CertWithOpenSsl {
             "x509_extensions = v3_ext",
             "",
             "[dn]",
-            "CN = PortableMic",
+            "CN = AirMic Local",
             "",
             "[v3_ext]",
             "basicConstraints = CA:FALSE",

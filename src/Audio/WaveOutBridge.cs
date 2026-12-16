@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Threading;
 
-namespace PortableMic
+namespace AirMic
 {
     /// <summary>
     /// 透過 Windows Multimedia API (winmm.dll) 將 48kHz 單聲道 16-bit PCM 音訊
@@ -257,7 +257,7 @@ namespace PortableMic
                     _running = true;
 
                     _pumpThread = new Thread(PumpLoop);
-                    _pumpThread.Name = "PortableMic.WaveOutPump";
+                    _pumpThread.Name = "AirMic.WaveOutPump";
                     _pumpThread.IsBackground = true;
                     _pumpThread.Priority = ThreadPriority.AboveNormal;
                     _pumpThread.Start();

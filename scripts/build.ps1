@@ -3,7 +3,7 @@
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $srcDir = Join-Path $repoRoot 'src'
 $distDir = Join-Path $repoRoot 'dist'
-$outExe = Join-Path $distDir 'PortableMic.exe'
+$outExe = Join-Path $distDir 'AirMic.exe'
 $cscPath = 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 
 if (-not (Test-Path $cscPath)) {
@@ -20,7 +20,7 @@ if (-not (Test-Path $distDir)) {
     New-Item -ItemType Directory -Path $distDir -Force | Out-Null
 }
 
-function New-PortableMicIco {
+function New-AirMicIco {
     param(
         [Parameter(Mandatory = $true)]
         [string]$OutputPath,
@@ -177,12 +177,24 @@ if (-not $csFiles -or $csFiles.Count -eq 0) {
     exit 1
 }
 
-# Stop running instance of the exact target EXE so csc.exe can replace it cleanly
-$runningTargets = Get-Process -Name 'PortableMic' -ErrorAction SilentlyContinue | Where-Object {
-    try { $_.Path -and ([System.IO.Path]::GetFullPath($_.Path) -ieq [System.IO.Path]::GetFullPath($outExe)) } catch { $false }
+# 停止執行中的 AirMic.exe（以及更名前舊版遺留執行檔）避免輸出檔鎖定
+$legacyExe = Join-Path $distDir 'PortableMic.exe'
+$targetPaths = @(
+    [System.IO.Path]::GetFullPath($outExe),
+    [System.IO.Path]::GetFullPath($legacyExe)
+)
+$runningTargets = Get-Process -Name 'AirMic','PortableMic' -ErrorAction SilentlyContinue | Where-Object {
+    try {
+        if (-not $_.Path) { return $false }
+        $procPath = [System.IO.Path]::GetFullPath($_.Path)
+        foreach ($tp in $targetPaths) {
+            if ($procPath -ieq $tp) { return $true }
+        }
+        return $false
+    } catch { $false }
 }
 if ($runningTargets) {
-    Write-Host "偵測到執行中的舊版 PortableMic.exe，正在停止以便寫入新版執行檔..."
+    Write-Host "偵測到執行中的 AirMic 舊實例，正在停止以便寫入新版執行檔..."
     foreach ($proc in $runningTargets) {
         try {
             Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue
@@ -191,11 +203,18 @@ if ($runningTargets) {
     Start-Sleep -Milliseconds 400
 }
 
+# 清理更名前舊版遺留檔案（避免混淆）
+if (Test-Path $legacyExe) {
+    Remove-Item -Path $legacyExe -Force -ErrorAction SilentlyContinue
+}
+$legacyCertPattern = Join-Path $distDir 'certs\portable-mic.pfx*'
+Get-Item -Path $legacyCertPattern -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
+
 $sourceIconPng = Join-Path $repoRoot 'mobile-web\icons\icon-512.png'
-$tempIco = Join-Path $env:TEMP ('PortableMic-app-' + [Guid]::NewGuid().ToString('N') + '.ico')
+$tempIco = Join-Path $env:TEMP ('AirMic-app-' + [Guid]::NewGuid().ToString('N') + '.ico')
 try {
-    New-PortableMicIco -OutputPath $tempIco -SourcePngPath $sourceIconPng
-    Write-Host "已產生統一正式 Windows 圖示（16/32/48/256px），正在編譯 PortableMic.exe（共 $($csFiles.Count) 個 C# 檔案）..."
+    New-AirMicIco -OutputPath $tempIco -SourcePngPath $sourceIconPng
+    Write-Host "已產生統一正式 Windows 圖示（16/32/48/256px），正在編譯 AirMic.exe（共 $($csFiles.Count) 個 C# 檔案）..."
 
     $cscArgs = @(
         '/nologo',

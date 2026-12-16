@@ -3,7 +3,7 @@ using System.IO;
 using System.Text;
 using System.Web.Script.Serialization;
 
-namespace PortableMic
+namespace AirMic
 {
     public class ConfigStore
     {

@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace PortableMic
+namespace AirMic
 {
     public static class Localization
     {
@@ -12,8 +12,9 @@ namespace PortableMic
 
         private static readonly Dictionary<string, string> _zhTw = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
         {
-            { "AppTitle", "隨身麥克風" },
-            { "AppSubtitle", "無線手機麥克風" },
+            { "AppTitle", "AirMic 隨身麥克風" },
+            { "HeaderTitle", "AirMic" },
+            { "AppSubtitle", "隨身無線麥克風" },
             { "LangZhShort", "繁中" },
             { "LangEnShort", "EN" },
             { "LangSwitchTooltip", "切換介面語言（繁體中文 / English）" },
@@ -74,19 +75,20 @@ namespace PortableMic
             { "TrayAutoTriggerOff", "自動聯動 Win+H（已關閉）" },
             { "TrayRestoreSpeaker", "恢復實體音響" },
             { "TrayExit", "結束程式" },
-            { "TrayTooltipWaiting", "隨身麥克風 — 等待連線" },
-            { "TrayTooltipConnected", "隨身麥克風 — 已連線 ({0} ms)" },
-            { "TrayTooltipMuted", "隨身麥克風 — 已靜音" },
-            { "TrayMinimizedTitle", "隨身麥克風" },
+            { "TrayTooltipWaiting", "AirMic 隨身麥克風 — 等待連線" },
+            { "TrayTooltipConnected", "AirMic 隨身麥克風 — 已連線 ({0} ms)" },
+            { "TrayTooltipMuted", "AirMic 隨身麥克風 — 已靜音" },
+            { "TrayMinimizedTitle", "AirMic 隨身麥克風" },
             { "TrayMinimizedBody", "已縮小至系統匣並在背景持續收音，雙擊圖示即可開啟。" },
-            { "AlreadyRunningMessage", "隨身麥克風已在執行中，請查看桌面視窗或右下角系統匣圖示。" },
+            { "AlreadyRunningMessage", "AirMic 隨身麥克風已在執行中，請查看桌面視窗或右下角系統匣圖示。" },
 
             { "ErrorNoOutputStart", "無法開啟音訊裝置：{0}" }
         };
 
         private static readonly Dictionary<string, string> _enUs = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
         {
-            { "AppTitle", "Portable Mic" },
+            { "AppTitle", "AirMic" },
+            { "HeaderTitle", "AirMic" },
             { "AppSubtitle", "Wireless Phone Microphone" },
             { "LangZhShort", "繁中" },
             { "LangEnShort", "EN" },
@@ -148,12 +150,12 @@ namespace PortableMic
             { "TrayAutoTriggerOff", "Auto-trigger Win+H (Off)" },
             { "TrayRestoreSpeaker", "Restore Physical Speaker" },
             { "TrayExit", "Exit" },
-            { "TrayTooltipWaiting", "Portable Mic — Waiting" },
-            { "TrayTooltipConnected", "Portable Mic — Connected ({0} ms)" },
-            { "TrayTooltipMuted", "Portable Mic — Muted" },
-            { "TrayMinimizedTitle", "Portable Mic" },
+            { "TrayTooltipWaiting", "AirMic — Waiting" },
+            { "TrayTooltipConnected", "AirMic — Connected ({0} ms)" },
+            { "TrayTooltipMuted", "AirMic — Muted" },
+            { "TrayMinimizedTitle", "AirMic" },
             { "TrayMinimizedBody", "Minimized to tray and running in background. Double-click icon to open." },
-            { "AlreadyRunningMessage", "Portable Mic is already running. Check the window or system tray icon." },
+            { "AlreadyRunningMessage", "AirMic is already running. Check the window or system tray icon." },
 
             { "ErrorNoOutputStart", "Failed to open audio device: {0}" }
         };

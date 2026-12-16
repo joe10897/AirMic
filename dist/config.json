@@ -1,0 +1,9 @@
+{
+  "Language": "zh-TW",
+  "Port": 8443,
+  "Gain": 1.00,
+  "TargetVirtualDeviceName": "喇叭 (VB-Audio Virtual Cable)",
+  "PreferredPhysicalSpeakerId": "{0.0.0.00000000}.{73a5b7dc-a0c4-4faf-9ace-da0200d08ff3}",
+  "MinimizeToTray": true,
+  "AutoTriggerMode": 1
+}
